@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BukuController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -87,10 +88,16 @@ Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
 
-
 Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+    
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');
 
 // Route Mata Kuliah
 
@@ -106,3 +113,13 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->whereNumber('id')
     ->name('matakuliah.show');
+
+// Route Buku
+Route::get('/buku', [BukuController::class, 'index'])
+    ->name('buku.index');
+
+Route::get('/buku/create', [BukuController::class, 'create'])
+    ->name('buku.create');
+
+Route::post('/buku', [BukuController::class, 'store'])
+    ->name('buku.store');
