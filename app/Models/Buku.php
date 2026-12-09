@@ -6,10 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Buku extends Model
 {
-    // Menentukan kolom yang boleh diisi melalui form
+    protected $table = 'bukus';
+
     protected $fillable = [
         'kode_buku',
         'judul_buku',
         'kategori',
     ];
+
+    public function peminjaman()
+    {
+        return $this->hasMany(Peminjaman::class);
+    }
 }
